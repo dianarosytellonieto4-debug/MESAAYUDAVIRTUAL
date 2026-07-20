@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mesa de Ayuda Virtual - STI</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- VISTA LOGIN -->
+    <section id="vista-login" class="vista activa">
+        <div class="login-box">
+            <h1>🖥️ Mesa de Ayuda Virtual</h1>
+            <p class="subtitle">Instituto "Glicerio Gómez Igarza" - Soporte Técnico STI</p>
+            
+            <form id="loginForm">
+                <input type="email" id="email" placeholder="Correo electrónico" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <select id="rol" required>
+                    <option value="">-- Selecciona tu rol --</option>
+                    <option value="admin">Administrador TI</option>
+                    <option value="tecnico">🔧 Técnico de Soporte</option>
+                    <option value="cliente">👤 Cliente / Usuario</option>
+                </select>
+                <button type="submit"> Iniciar Sesión</button>
+            </form>
+
+            <p style="text-align:center;margin-top:1rem;">
+                ¿No tienes cuenta? <a href="#" onclick="abrirModal('modalRegistro')">Regístrate aquí</a>
+            </p>
+    </section>
+
+    <!-- VISTA CLIENTE -->
+    <section id="vista-cliente" class="vista">
+        <header>
+            <h1>Mesa de Ayuda Virtual</h1>
+            <p>Bienvenido, <span id="nombreCliente"></span></p>
+            <nav>
+                <button onclick="verMisTickets()"> Mis Tickets</button>
+                <button onclick="verNotificaciones()">🔔 Notificaciones</button>
+                <button onclick="logout()" class="btn-logout">🚪 Salir</button>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="welcome">
+                <h2>¿En qué podemos ayudarte hoy?</h2>
+                <p>Selecciona el tipo de servicio que necesitas</p>
+            </div>
+
+            <h2 class="section-title">📚 Catálogo de Servicios TI</h2>
+            <div id="serviciosGrid" class="grid"></div>
+        </div>
+
+        <!-- Modal Crear Ticket -->
+        <div id="modalTicket" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="cerrarModal('modalTicket')">&times;</span>
+                <h2>📝 Crear Ticket de Soporte</h2>
+                <form id="formTicket">
+                    <input type="hidden" id="servicioId">
+                    <div class="info-box">
+                        <p><b>Servicio:</b> <span id="sNombre"></span></p>
+                        <p><b>Costo: S/</b> <span id="sPrecio"></span></p>
+                    </div>
+                    
+                    <label>Prioridad (SLA):</label>
+                    <select id="prioridad" required>
+                        <option value="Bajo">🟢 Bajo - Respuesta 24h / Solución 48h</option>
+                        <option value="Media">🟡 Media - Respuesta 12h / Solución 24h</option>
+                        <option value="Alta">🟠 Alta - Respuesta 2h / Solución 6h</option>
+                        <option value="Crítico">🔴 Crítico - Respuesta 30min / Solución 2h</option>
+                    </select>
+                    
+                    <label>Asunto y el codio de tu AnyDesk (obligatorio):</label>
+                    <input type="text" id="asunto" required placeholder="Describe brevemente el problema">
+                    
+                    <label>Descripción detallada:</label>
+                    <textarea id="descripcion" rows="4" required></textarea>
+                    
+                    <label>Equipo afectado:</label>
+                    <input type="text" id="equipo" placeholder="Ej: PC-Lab-03">
+                    
+                    <button type="submit" class="btn-success"> Crear Ticket y Pagar</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal Pago con QR -->
+        <div id="modalPago" class="modal">
+            <div class="modal-content modal-pago">
+                <span class="close" onclick="cerrarModal('modalPago')">&times;</span>
+                <h2>💳 Realizar Pago</h2>
+                
+                <div class="pago-info-box">
+                    <p><strong>Ticket:</strong> <span id="pagoTicketCodigo"></span></p>
+                    <p><strong>Total a pagar:</strong></p>
+                    <p class="monto-pago">S/ <span id="montoPago">0.00</span></p>
+                </div>
+
+                <h3 style="color:#1e3a8a;margin:1rem 0 0.5rem;">Selecciona tu método de pago:</h3>
+                
+                <div class="metodos-pago">
+                    <div class="metodo-pago-card" onclick="seleccionarMetodo('yape')" id="card-yape">
+                        <div class="metodo-icono yape-bg">Y</div>
+                        <h4>Yape</h4>
+                        <p>Escanea el QR</p>
+                    </div>
+                    <div class="metodo-pago-card" onclick="seleccionarMetodo('plin')" id="card-plin">
+                        <div class="metodo-icono plin-bg">P</div>
+                        <h4>Plin</h4>
+                        <p>Escanea el QR</p>
+                    </div>
+                    <div class="metodo-pago-card" onclick="seleccionarMetodo('banco')" id="card-banco">
+                        <div class="metodo-icono banco-bg">🏦</div>
+                        <h4>Transferencia</h4>
+                        <p>N° de cuenta</p>
+                    </div>
+                </div>
+
+                <div id="contenidoPago" style="display:none;">
+                    
+                    <!-- QR YAPE -->
+                    <div id="pago-yape" class="qr-container" style="display:none;">
+                        <div class="qr-header yape-header">
+                            <h3>📱 Paga con Yape</h3>
+                        </div>
+                        <div class="qr-body">
+                            <img src="img/yape.jpg.jpeg" alt="QR Yape" class="qr-img" onerror="this.style.display='none'">
+                            <p class="qr-instruccion">1. Abre Yape en tu celular</p>
+                            <p class="qr-instruccion">2. Escanea el código QR</p>
+                            <p class="qr-instruccion">3. Confirma el pago de <strong>S/ <span class="monto-dinamico">0.00</span></strong></p>
+                            <p class="qr-instruccion">4. Ingresa el número de operación abajo</p>
+                        </div>
+                    </div>
+
+                    <!-- QR PLIN -->
+                    <div id="pago-plin" class="qr-container" style="display:none;">
+                        <div class="qr-header plin-header">
+                            <h3> Paga con Plin</h3>
+                        </div>
+                        <div class="qr-body">
+                            <img src="img/plin.png" alt="QR Plin" class="qr-img" onerror="this.style.display='none'">
+                            <p class="qr-instruccion">1. Abre Plin en tu app bancaria</p>
+                            <p class="qr-instruccion">2. Escanea el código QR</p>
+                            <p class="qr-instruccion">3. Confirma el pago de <strong>S/ <span class="monto-dinamico">0.00</span></strong></p>
+                            <p class="qr-instruccion">4. Ingresa el número de operación abajo</p>
+                        </div>
+                    </div>
+
+                    <!-- DATOS BANCARIOS -->
+                    <div id="pago-banco" class="qr-container" style="display:none;">
+                        <div class="qr-header banco-header">
+                            <h3>🏦 Transferencia Bancaria</h3>
+                        </div>
+                        <div class="qr-body">
+                            <div class="datos-bancarios">
+                                <div class="dato-banco">
+                                    <span class="dato-label">Banco:</span>
+                                    <span class="dato-valor">BCP - Banco de Crédito</span>
+                                </div>
+                                <div class="dato-banco">
+                                    <span class="dato-label">Tipo de cuenta:</span>
+                                    <span class="dato-valor">Cuenta Corriente</span>
+                                </div>
+                                <div class="dato-banco">
+                                    <span class="dato-label">N° de cuenta:</span>
+                                    <span class="dato-valor" id="numeroCuenta">191-2345678-0-12</span>
+                                    <button class="btn-copiar" onclick="copiarNumero()">📋 Copiar</button>
+                                </div>
+                                <div class="dato-banco">
+                                    <span class="dato-label">CCI:</span>
+                                    <span class="dato-valor" id="numeroCCI">00219100234567801234</span>
+                                    <button class="btn-copiar" onclick="copiarCCI()">📋 Copiar</button>
+                                </div>
+                                <div class="dato-banco">
+                                    <span class="dato-label">Titular:</span>
+                                    <span class="dato-valor">MESA DE AYUDA STI</span>
+                                </div>
+                                <div class="dato-banco">
+                                    <span class="dato-label">Monto a transferir:</span>
+                                    <span class="dato-valor monto-destacado">S/ <span class="monto-dinamico">0.00</span></span>
+                                </div>
+                            </div>
+                            <p class="qr-instruccion">Después de transferir, ingresa el número de operación abajo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de confirmación -->
+                    <form id="formPago" class="form-confirmacion">
+                        <label>
+                            <strong>Método seleccionado:</strong> 
+                            <span id="metodoSeleccionado" class="metodo-texto">-</span>
+                        </label>
+                        
+                        <label>N° de Operación / Referencia:</label>
+                        <input type="text" id="referencia" required placeholder="Ej: 123456789">
+                        
+                        <button type="submit" class="btn-success btn-confirmar">
+                            ✅ Confirmar Pago
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Mis Tickets -->
+        <div id="modalMisTickets" class="modal">
+            <div class="modal-content modal-large">
+                <span class="close" onclick="cerrarModal('modalMisTickets')">&times;</span>
+                <h2>📋 Mis Tickets</h2>
+                <div id="listaMisTickets"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA ADMIN -->
+    <section id="vista-admin" class="vista">
+        <header>
+            <h1>Panel de Administración</h1>
+            <p>Bienvenido, <span id="nombreAdmin"></span></p>
+            <nav>
+                <button onclick="cargarAdmin()">📊 Dashboard</button>
+                <button onclick="verNotificaciones()">🔔 Notificaciones</button>
+                <button onclick="logout()" class="btn-logout">🚪 Salir</button>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3>Tickets Totales</h3>
+                    <p class="stat-number" id="stat-total">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3> Pendientes</h3>
+                    <p class="stat-number" id="stat-pend">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>✅ Pagados</h3>
+                    <p class="stat-number" id="stat-pag">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🎯 Resueltos</h3>
+                    <p class="stat-number" id="stat-res">0</p>
+                </div>
+            </div>
+
+            <div class="tabla-container">
+                <h2>📋 Gestión de Tickets</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>Costo</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Técnico</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaAdmin"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA TÉCNICO -->
+    <section id="vista-tecnico" class="vista">
+        <header>
+            <h1> Panel Técnico de Soporte</h1>
+            <p>Bienvenido, <span id="nombreTecnico"></span></p>
+            <nav>
+                <button onclick="cargarTecnico()">📋 Mis Tickets</button>
+                <button onclick="verNotificaciones()">🔔 Notificaciones</button>
+                <button onclick="logout()" class="btn-logout">🚪 Salir</button>
+            </nav>
+        </header>
+
+        <div class="container">
+            <div class="tabla-container">
+                <h2>📋 Tickets Asignados</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Cliente</th>
+                            <th>Servicio</th>
+                            <th>Prioridad</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaTecnico"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL REGISTRO -->
+    <div id="modalRegistro" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalRegistro')">&times;</span>
+            <h2>📝 Registro de Usuario</h2>
+            <form id="formRegistro">
+                <label>Nombre completo:</label>
+                <input type="text" id="regNombre" required>
+                <label>Email:</label>
+                <input type="email" id="regEmail" required>
+                <label>Contraseña:</label>
+                <input type="password" id="regPassword" required minlength="6">
+                <label>Teléfono (opcional):</label>
+                <input type="tel" id="regTelefono">
+                <button type="submit" class="btn-success">✅ Registrarme</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ASIGNAR TÉCNICO -->
+    <div id="modalAsignar" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalAsignar')">&times;</span>
+            <h2>️ Asignar Técnico</h2>
+            <form id="formAsignar">
+                <input type="hidden" id="ticketIdAsignar">
+                <label>Seleccionar Técnico:</label>
+                <select id="tecnicoSelect" required></select>
+                <button type="submit" class="btn-success">Asignar Técnico</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL RESOLVER TICKET -->
+    <div id="modalResolver" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="cerrarModal('modalResolver')">&times;</span>
+            <h2>✅ Resolver Ticket</h2>
+            <div id="detalleTicketResolver"></div>
+            <form id="formResolver">
+                <input type="hidden" id="ticketIdResolver">
+                <label>Diagnóstico:</label>
+                <textarea id="diagnostico" rows="3" required></textarea>
+                <label>Solución aplicada:</label>
+                <textarea id="solucion" rows="3" required></textarea>
+                <button type="submit" class="btn-success">✅ Marcar como Resuelto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL ANYDESK -->
+    <div id="modalAnyDesk" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal('modalAnyDesk')">&times;</span>
+            <h2>💻 Conexión Remota con AnyDesk</h2>
+            <div id="anydeskContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL NOTIFICACIONES -->
+    <div id="modalNotif" class="modal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="cerrarModal('modalNotif')">&times;</span>
+            <h2>🔔 Notificaciones</h2>
+            <div id="listaNotif"></div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Mesa de Ayuda Virtual - Instituto "Glicerio Gómez Igarza"</p>
+    </footer>
+
+    <script src="javascript.js"></script>
+</body>
+</html>

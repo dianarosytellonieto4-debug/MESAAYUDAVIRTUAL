@@ -1,0 +1,308 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { background:#f0f2f5; min-height:100vh; display:flex; flex-direction:column; }
+
+.vista { display:none; flex:1; }
+.vista.activa { display:block; }
+
+/* LOGIN */
+#vista-login.activa { display:flex; justify-content:center; align-items:center; min-height:100vh; background:linear-gradient(135deg,#667eea,#764ba2); }
+.login-box { background:white; padding:2.5rem; border-radius:15px; width:90%; max-width:420px; box-shadow:0 20px 50px rgba(0,0,0,0.3); }
+.login-box h1 { text-align:center; color:#1e3a8a; margin-bottom:0.5rem; }
+.subtitle { text-align:center; color:#666; margin-bottom:2rem; font-size:0.9rem; }
+.login-box input, .login-box select { width:100%; padding:0.8rem; margin:0.5rem 0; border:1px solid #ddd; border-radius:5px; font-size:1rem; }
+.login-box button { width:100%; padding:0.9rem; background:#3b82f6; color:white; border:none; border-radius:5px; cursor:pointer; font-size:1rem; font-weight:600; margin-top:1rem; }
+.login-box button:hover { background:#1e3a8a; }
+.creds { margin-top:1.5rem; padding:1rem; background:#eff6ff; border-radius:8px; border-left:4px solid #3b82f6; font-size:0.85rem; }
+.creds h4 { color:#1e3a8a; margin-bottom:0.5rem; }
+.creds p { margin:0.3rem 0; }
+
+/* HEADER */
+header { background:linear-gradient(135deg,#1e3a8a,#3b82f6); color:white; padding:1rem 2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; }
+header h1 { font-size:1.5rem; }
+header nav { display:flex; gap:1rem; align-items:center; }
+header nav button { color:white; background:rgba(255,255,255,0.1); border:none; padding:0.5rem 1rem; border-radius:5px; cursor:pointer; }
+header nav button:hover { background:rgba(255,255,255,0.2); }
+.btn-logout { background:#ef4444 !important; }
+
+/* CONTAINER */
+.container { max-width:1200px; margin:2rem auto; padding:0 1rem; width:100%; }
+.welcome { background:white; padding:2rem; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); margin-bottom:2rem; text-align:center; }
+.welcome h2 { color:#1e3a8a; margin-bottom:0.5rem; }
+.section-title { color:#1e3a8a; margin-bottom:1.5rem; }
+
+/* STATS */
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1.5rem; margin-bottom:2rem; }
+.stat-card { background:white; padding:1.5rem; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); text-align:center; border-left:5px solid #3b82f6; }
+.stat-card h3 { color:#666; font-size:0.9rem; text-transform:uppercase; margin-bottom:0.5rem; }
+.stat-number { font-size:2rem; font-weight:bold; color:#1e3a8a; }
+
+/* GRID SERVICIOS */
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; }
+.servicio-card { background:white; padding:2rem 1.5rem; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); text-align:center; cursor:pointer; transition:transform 0.3s; border-top:4px solid #3b82f6; }
+.servicio-card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.15); }
+.servicio-card .icono { font-size:3rem; margin-bottom:1rem; }
+.servicio-card h3 { color:#1e3a8a; margin-bottom:0.5rem; }
+.servicio-card p { color:#666; font-size:0.9rem; margin-bottom:1rem; }
+.precio { background:#10b981; color:white; padding:0.5rem 1rem; border-radius:20px; font-weight:bold; display:inline-block; }
+
+/* TABLAS */
+.tabla-container { background:white; padding:2rem; border-radius:10px; box-shadow:0 4px 6px rgba(0,0,0,0.1); overflow-x:auto; margin-bottom:2rem; }
+.tabla-container h2 { color:#1e3a8a; margin-bottom:1.5rem; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:0.8rem; text-align:left; border-bottom:1px solid #e5e7eb; }
+th { background:#1e3a8a; color:white; font-weight:600; }
+tr:hover { background:#f9fafb; }
+
+/* BADGES */
+.badge { padding:0.3rem 0.8rem; border-radius:20px; font-size:0.8rem; font-weight:600; display:inline-block; }
+.badge-pendiente { background:#fecaca; color:#991b1b; }
+.badge-pagado { background:#dbeafe; color:#1e40af; }
+.badge-proceso { background:#fef3c7; color:#92400e; }
+.badge-resuelto { background:#d1fae5; color:#065f46; }
+.badge-bajo { background:#d1fae5; color:#065f46; }
+.badge-media { background:#fef3c7; color:#92400e; }
+.badge-alta { background:#fed7aa; color:#9a3412; }
+.badge-critico { background:#fecaca; color:#991b1b; }
+
+/* MODAL */
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:1000; justify-content:center; align-items:center; }
+.modal.activo { display:flex; }
+.modal-content { background:white; padding:2rem; border-radius:10px; width:90%; max-width:500px; position:relative; max-height:90vh; overflow-y:auto; }
+.modal-large { max-width:800px; }
+.close { position:absolute; right:1rem; top:0.5rem; font-size:1.8rem; cursor:pointer; color:#666; }
+.close:hover { color:#ef4444; }
+.modal-content h2 { color:#1e3a8a; margin-bottom:1.5rem; }
+.modal-content label { display:block; margin-top:1rem; font-weight:600; }
+.modal-content input, .modal-content select, .modal-content textarea { width:100%; padding:0.7rem; margin:0.5rem 0; border:1px solid #ddd; border-radius:5px; font-size:1rem; }
+.modal-content button { width:100%; padding:0.8rem; background:#3b82f6; color:white; border:none; border-radius:5px; cursor:pointer; font-size:1rem; font-weight:600; margin-top:1rem; }
+.btn-success { background:#10b981 !important; }
+.btn-warning { background:#f59e0b !important; }
+.info-box { background:#eff6ff; padding:1rem; border-radius:8px; margin-bottom:1rem; }
+
+/* ===== MODAL DE PAGO CON QR ===== */
+.modal-pago {
+    max-width: 600px;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.pago-info-box {
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.monto-pago {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+.metodos-pago {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metodo-pago-card {
+    background: white;
+    border: 3px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.metodo-pago-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.metodo-pago-card.activo {
+    border-color: #10b981;
+    background: #ecfdf5;
+    box-shadow: 0 5px 15px rgba(16, 185, 129, 0.3);
+}
+
+.metodo-icono {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin: 0 auto 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: white;
+}
+
+.yape-bg { background: linear-gradient(135deg, #742284, #9b3db0); }
+.plin-bg { background: linear-gradient(135deg, #00A9E0, #0077b6); }
+.banco-bg { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+
+.metodo-pago-card h4 {
+    color: #1e3a8a;
+    margin-bottom: 0.3rem;
+}
+
+.metodo-pago-card p {
+    color: #6b7280;
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+.qr-container {
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.qr-header {
+    padding: 1rem;
+    text-align: center;
+    color: white;
+}
+
+.yape-header { background: linear-gradient(135deg, #742284, #9b3db0); }
+.plin-header { background: linear-gradient(135deg, #00A9E0, #0077b6); }
+.banco-header { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+
+.qr-header h3 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.qr-body {
+    padding: 1.5rem;
+    text-align: center;
+    background: #f9fafb;
+}
+
+.qr-img {
+    width: 220px;
+    height: 220px;
+    border: 3px solid white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 1rem;
+    background: white;
+}
+
+.qr-instruccion {
+    margin: 0.5rem 0;
+    color: #374151;
+    font-size: 0.95rem;
+}
+
+.datos-bancarios {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: left;
+    margin-bottom: 1rem;
+}
+
+.dato-banco {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #e5e7eb;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dato-banco:last-child {
+    border-bottom: none;
+}
+
+.dato-label {
+    font-weight: 600;
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.dato-valor {
+    font-weight: bold;
+    color: #1e3a8a;
+    font-size: 1rem;
+    word-break: break-all;
+}
+
+.monto-destacado {
+    font-size: 1.3rem;
+    color: #10b981;
+}
+
+.btn-copiar {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: background 0.3s;
+}
+
+.btn-copiar:hover {
+    background: #1e3a8a;
+}
+
+.btn-copiar.copiado {
+    background: #10b981;
+}
+
+.form-confirmacion {
+    background: #f9fafb;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 5px solid #10b981;
+}
+
+.metodo-texto {
+    color: #10b981;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn-confirmar {
+    font-size: 1.1rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+/* TICKET ITEM */
+.ticket-item { background:#f9fafb; padding:1rem; border-radius:8px; margin-bottom:1rem; border-left:4px solid #3b82f6; }
+.ticket-item h4 { color:#1e3a8a; margin-bottom:0.5rem; }
+
+/* ANYDESK */
+.anydesk-box { background:#ef4444; color:white; padding:1.5rem; border-radius:10px; text-align:center; margin:1rem 0; }
+.anydesk-id { font-size:2rem; font-weight:bold; letter-spacing:3px; margin:1rem 0; }
+.anydesk-link { display:inline-block; background:white; color:#ef4444; padding:0.8rem 1.5rem; border-radius:5px; text-decoration:none; font-weight:bold; margin-top:1rem; }
+
+/* FOOTER */
+footer { background:#1f2937; color:white; text-align:center; padding:1.5rem; margin-top:auto; }
+
+@media (max-width:768px) {
+    header { flex-direction:column; text-align:center; gap:1rem; }
+    header nav { justify-content:center; }
+    .stat-number { font-size:1.5rem; }
+    .metodos-pago { grid-template-columns: 1fr; }
+    .monto-pago { font-size: 2rem; }
+    .qr-img { width: 180px; height: 180px; }
+    .dato-banco { flex-direction: column; align-items: flex-start; }
+}
